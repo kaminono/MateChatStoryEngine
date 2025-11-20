@@ -12,7 +12,8 @@
 <script setup lang="ts">
 import hljs from 'highlight.js';
 import markdownit from 'markdown-it';
-import type { MarkdownIt, Token } from 'markdown-it';
+import type MarkdownIt from 'markdown-it';
+import type Token from 'markdown-it/lib/token.mjs';
 import { Fragment, type VNode, computed, h, nextTick, onMounted, ref, useSlots, watch } from 'vue';
 import CodeBlock from './CodeBlock.vue';
 import { MDCardService } from './MDCardService';

@@ -1,5 +1,6 @@
-import type { Token } from 'markdown-it';
-import { VNode, h, isVNode } from 'vue';
+import type Token from 'markdown-it/lib/token.mjs';
+import type { VNode } from 'vue';
+import { h, isVNode } from 'vue';
 
 export interface ASTNode {
     nodeType: string;

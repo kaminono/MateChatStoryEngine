@@ -170,7 +170,7 @@ const handleQuickAction = (action: string) => {
             :value="inputValue" 
             placeholder="输入指令或与 AI 对话..." 
             :maxLength="1000"
-            @change="(v) => inputValue = v"
+            @change="(v: any) => inputValue = v"
             @submit="onInputSubmit"
           >
             <template #extra>

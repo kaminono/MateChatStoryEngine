@@ -3,7 +3,7 @@ const props = withDefaults(
   defineProps<{
     size?: number | string;
     title?: string;
-    class?: string;
+    className?: string;
   }>(),
   {
     size: 16,
@@ -17,7 +17,7 @@ const props = withDefaults(
     :width="size"
     :height="size"
     viewBox="0 0 14 14"
-    :class="class"
+    :class="className"
     role="img"
     :aria-hidden="!title"
     fill="none"

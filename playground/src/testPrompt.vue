@@ -5,7 +5,7 @@
     :color="prompts.color"
     :icon="prompts.icon"
     :list="prompts.list"
-    :direction="'horizontal'"
+    :direction="ListDirection.Horizontal"
     @itemClick="onItemClick($event)"
   ></Prompt>
   <Prompt
@@ -14,7 +14,7 @@
     :color="prompts.color"
     :icon="prompts.icon"
     :list="prompts.list"
-    :direction="'vertical'"
+    :direction="ListDirection.Vertical"
     @itemClick="onItemClick($event)"
   ></Prompt>
   <Prompt
@@ -23,16 +23,18 @@
     :color="promptsSub.color"
     :icon="promptsSub.icon"
     :list="promptsSub.list"
-    :direction="'horizontal'"
+    :direction="ListDirection.Horizontal"
     @itemClick="onItemClick($event)"
   ></Prompt>
-  <Prompt class="p10" :list="listText" :direction="'horizontal'" @itemClick="onItemClick($event)"></Prompt>
-  <Prompt class="p10" :list="listIcon" :direction="'horizontal'" @itemClick="onItemClick($event)"></Prompt>
-  <Prompt class="p10" :list="listDesc" :direction="'horizontal'" @itemClick="onItemClick($event)"></Prompt>
+  <Prompt class="p10" :list="listText" :direction="ListDirection.Horizontal" @itemClick="onItemClick($event)"></Prompt>
+  <Prompt class="p10" :list="listIcon" :direction="ListDirection.Horizontal" @itemClick="onItemClick($event)"></Prompt>
+  <Prompt class="p10" :list="listDesc" :direction="ListDirection.Horizontal" @itemClick="onItemClick($event)"></Prompt>
 </template>
 
 <script setup lang="ts">
 import Prompt from '@matechat/core/Prompt/Prompt.vue';
+import { ListDirection } from '@matechat/core/List';
+import type { Prompt as PromptType } from '@matechat/core/Prompt/prompt-types';
 
 const prompts = {
   title: 'Inspirational Sparks and Marvelous Tips',
@@ -121,37 +123,45 @@ const listText = [
   },
 ];
 
-const listIcon = [
+const listIcon: PromptType[] = [
   {
     value: '1',
-    icon: 'icon-info-o',
-    color: 'rgb(255, 215, 0)',
+    label: 'Info Icon',
+    iconConfig: {
+      name: 'icon-info-o',
+      color: 'rgb(255, 215, 0)',
+    },
   },
   {
     value: '2',
-    icon: 'icon-star',
-    color: 'rgb(255, 215, 0)',
+    label: 'Star Icon',
+    iconConfig: {
+      name: 'icon-star',
+      color: 'rgb(255, 215, 0)',
+    },
   },
 ];
 
-const listDesc = [
+const listDesc: PromptType[] = [
   {
     value: '1',
+    label: 'Icon Info',
     desc: 'icon-info-o',
   },
   {
     value: '2',
+    label: 'Star',
     desc: 'icon-star',
   },
 ];
 
-function onItemClick(item) {
+function onItemClick(item: PromptType) {
   console.log(item);
 }
 </script>
 
 <style scoped lang="scss">
-@import 'devui-theme/styles-var/devui-var.scss';
+@use 'devui-theme/styles-var/devui-var.scss' as *;
 
 .p10 {
   padding: 10px;
