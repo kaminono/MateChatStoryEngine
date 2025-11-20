@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "generate": "node ./scripts/generate-component.js",
-    "playground:dev": "pnpm generate && pnpm --filter @matechat/playground dev",
+    "playgrzound:dev": "pnpm generate && pnpm --filter @matechat/playground dev",
     "playground:build": "pnpm generate && pnpm --filter @matechat/playground build",
     "build:lib": "pnpm generate && node ./scripts/build-component.js && node ./scripts/release.js",
     "build:ng": "pnpm --filter @matechat/components-ng build:all-versions",
